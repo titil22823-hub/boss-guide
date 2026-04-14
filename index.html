@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гайд — Трекер Боссов</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0d10;
+  --surface: #12141a;
+  --panel: #181b23;
+  --border: #252a35;
+  --border2: #2e3545;
+  --text: #cdd4e0;
+  --muted: #8a95a8;
+  --dim: #6a7488;
+  --white: #eef2f8;
+  --accent: #4a9eff;
+  --ready: #2ecc71;
+  --warn: #f39c12;
+  --danger: #ff4d6d;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,158,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,158,255,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 60px 0 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+.hero-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 3px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.hero-title em { color: var(--accent); font-style: normal; }
+.hero-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.hero-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 48px;
+}
+.toc-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toc-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.15s;
+  padding: 2px 0;
+}
+.toc-list a:hover { color: var(--accent); }
+.toc-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 22px;
+}
+
+/* ── SECTION ── */
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: 24px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--accent);
+  background: rgba(74,158,255,0.08);
+  border: 1px solid rgba(74,158,255,0.25);
+  border-radius: 6px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+
+.body-text {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.body-text b { color: var(--white); }
+.body-text em { color: var(--accent); font-style: normal; }
+
+/* ── SCREENSHOT PLACEHOLDER ── */
+.screenshot {
+  background: var(--surface);
+  border: 2px dashed var(--border2);
+  border-radius: 10px;
+  padding: 32px 20px;
+  text-align: center;
+  margin: 20px 0;
+  transition: border-color 0.2s;
+}
+.screenshot:hover { border-color: var(--accent); }
+.screenshot-icon { font-size: 32px; margin-bottom: 10px; }
+.screenshot-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.screenshot-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+/* ── STEPS ── */
+.steps { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+.step {
+  display: flex;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  align-items: flex-start;
+}
+.step-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--accent);
+  min-width: 24px;
+  line-height: 1.6;
+}
+.step-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+.step-text b { color: var(--white); }
+.step-text em { color: var(--accent); font-style: normal; }
+.step-text code {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--ready);
+}
+
+/* ── INFO BOX ── */
+.info-box {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.info-box.accent {
+  background: rgba(74,158,255,0.06);
+  border: 1px solid rgba(74,158,255,0.25);
+}
+.info-box.ready {
+  background: rgba(46,204,113,0.06);
+  border: 1px solid rgba(46,204,113,0.25);
+}
+.info-box.warn {
+  background: rgba(243,156,18,0.06);
+  border: 1px solid rgba(243,156,18,0.25);
+}
+.info-box-icon { font-size: 18px; flex-shrink: 0; line-height: 1.5; }
+.info-box-text { font-size: 14px; line-height: 1.65; color: var(--text); }
+.info-box-text b { color: var(--white); }
+.info-box-text em { color: var(--accent); font-style: normal; }
+
+/* ── COLOR LEGEND ── */
+.color-legend { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.color-dot.blue  { background: var(--accent); box-shadow: 0 0 8px rgba(74,158,255,0.6); }
+.color-dot.green { background: var(--ready);  box-shadow: 0 0 8px rgba(46,204,113,0.6); }
+.color-dot.grey  { background: var(--border2); }
+.color-label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--white);
+  min-width: 70px;
+}
+.color-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ── BADGE PILLS ── */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.badge-pill.blue   { background: rgba(74,158,255,0.12); border:1px solid rgba(74,158,255,0.35); color:#4a9eff; }
+.badge-pill.green  { background: rgba(46,204,113,0.12); border:1px solid rgba(46,204,113,0.35); color:#2ecc71; }
+.badge-pill.purple { background: rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.35); color:#a78bfa; }
+.badge-pill.grey   { background: rgba(100,116,139,0.12); border:1px solid rgba(100,116,139,0.35); color:#94a3b8; }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+  margin: 48px 0;
+}
+
+/* ── FOOTER ── */
+.guide-footer {
+  text-align: center;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.guide-footer-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+.guide-footer-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  .wrap { padding: 0 14px 60px; }
+  .hero { padding: 40px 0 28px; }
+  .step { padding: 12px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Официальный гайд</div>
+    <div class="hero-title">ТРЕКЕР<em>.</em>БОССОВ</div>
+    <div class="hero-sub">by whyousolonely · PrisonEvo · Cristalix 2026</div>
+    <div class="hero-desc">Полное руководство по использованию бота. Здесь описаны все функции — от создания профиля до отслеживания боссов в реальном времени.</div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Содержание</div>
+    <ul class="toc-list">
+      <li><a href="#s1"><span class="toc-num">01</span> Создание профиля</a></li>
+      <li><a href="#s2"><span class="toc-num">02</span> Обновление профиля</a></li>
+      <li><a href="#s3"><span class="toc-num">03</span> Список профилей и S-монеты</a></li>
+      <li><a href="#s4"><span class="toc-num">04</span> Значок подписчика ТГК</a></li>
+      <li><a href="#s5"><span class="toc-num">05</span> Отслеживание боссов и цвета</a></li>
+      <li><a href="#s6"><span class="toc-num">06</span> Уведомления в Telegram</a></li>
+      <li><a href="#s7"><span class="toc-num">07</span> Звук за 1 минуту до босса</a></li>
+      <li><a href="#s8"><span class="toc-num">08</span> Калькулятор уровней</a></li>
+      <li><a href="#s9"><span class="toc-num">09</span> Идеи для бота</a></li>
+      <li><a href="#s10"><span class="toc-num">10</span> Поддержка бота монетами</a></li>
+      <li><a href="#s11"><span class="toc-num">11</span> Нашёл баг? Пиши сюда</a></li>
+    </ul>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 01. СОЗДАНИЕ ПРОФИЛЯ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Создание профиля</span>
+    </div>
+
+    <p class="body-text">
+      Чтобы пользоваться трекером, нужен профиль. Без него бот не будет присылать уведомления и ряд функций будет недоступен. Создать профиль просто — достаточно написать одну команду на сервере.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">📱</div>
+      <div class="screenshot-label">📸 Скриншот 1</div>
+      <div class="screenshot-desc">Главный экран бота при первом открытии — плашка «Профиль не создан» и кнопка «+ Создать профиль»</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-text">Открой бота в Telegram и нажми кнопку <b>«Открыть приложение»</b>.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-text">На главном экране появится плашка <b>«Профиль не создан»</b>. Нажми <b>«+ Создать профиль»</b>.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-text">Появится <b>пятизначный код</b> — например, <em>AB3X7</em>. Код действует 5 минут.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <span class="step-text">Зайди на сервер <b>PrisonEvo</b> на Cristalix и напиши боту в личку команду:<br><br><code>/m PrisonEvoAssist verify AB3X7</code><br><br>Вместо <em>AB3X7</em> — твой код из приложения.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">5</span>
+        <span class="step-text">Бот считает твой ник и донат прямо из игры и создаст профиль. Ты получишь уведомление в Telegram: <b>«Профиль создан!»</b></span>
+      </div>
+    </div>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">✅</div>
+      <div class="screenshot-label">📸 Скриншот 2</div>
+      <div class="screenshot-desc">Экран с кодом верификации — большой код, таймер обратного отсчёта и команда для вставки в чат</div>
+    </div>
+
+    <div class="info-box warn">
+      <span class="info-box-icon">⚠️</span>
+      <span class="info-box-text">Ник в профиле берётся из игры автоматически. Убедись, что пишешь команду именно тем аккаунтом, который хочешь привязать.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 02. ОБНОВЛЕНИЕ ПРОФИЛЯ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Обновление профиля</span>
+    </div>
+
+    <p class="body-text">
+      Сменил ник или купил новый донат? Профиль в боте не обновится сам по себе — нужно обновить его вручную. Это так же просто, как создание.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🔄</div>
+      <div class="screenshot-label">📸 Скриншот 3</div>
+      <div class="screenshot-desc">Плашка профиля — рядом с кнопкой «Профили» есть маленькая зелёная кнопка ⟳ (обновить)</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-text">На главном экране, в плашке с твоим профилем, нажми маленькую <b>зелёную кнопку ⟳</b> справа от кнопки «Профили».</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-text">Появится новый пятизначный код. Зайди в игру и напиши боту в личку:<br><br><code>/m PrisonEvoAssist verify КОД</code></span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-text">Бот считает твой актуальный ник и донат из игры. Профиль обновится автоматически.</span>
+      </div>
+    </div>
+
+    <div class="info-box accent">
+      <span class="info-box-icon">💡</span>
+      <span class="info-box-text">Если ник, который ты хочешь занять, уже зарегистрирован у другого игрока — бот сообщит об этом в Telegram и профиль не обновится.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 03. СПИСОК ПРОФИЛЕЙ И S-МОНЕТЫ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Список профилей и S‑монеты</span>
+    </div>
+
+    <p class="body-text">
+      В боте есть список всех зарегистрированных игроков. Нажми кнопку <b>«Профили»</b> в своей плашке — откроется окно со всеми пользователями.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">👥</div>
+      <div class="screenshot-label">📸 Скриншот 4</div>
+      <div class="screenshot-desc">Список профилей — ники, значки, доноты и количество S-монет у каждого игрока</div>
+    </div>
+
+    <p class="body-text">
+      Рядом с каждым ником отображается <b>фиолетовая звезда ★</b> с числом — это <b>S‑монеты</b>. Чем их больше, тем выше игрок в списке.
+    </p>
+
+    <div class="info-box ready">
+      <span class="info-box-icon">⭐</span>
+      <span class="info-box-text"><b>Как получить S‑монеты?</b> Очень просто — они начисляются автоматически, пока у тебя открыто приложение бота. <b>1 минута = 1 S‑монета.</b> Чем больше времени ты проводишь в приложении, тем выше твоё место в списке.</span>
+    </div>
+
+    <p class="body-text">
+      Никаких дополнительных действий не нужно — просто держи приложение открытым, когда следишь за боссами, и монеты копятся сами.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 04. ЗНАЧОК ПОДПИСЧИКА ТГК -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Значок подписчика ТГК</span>
+    </div>
+
+    <p class="body-text">
+      Подпишись на официальный Telegram-канал бота <b>@PrisonEvoAssist</b> — и получи уникальный значок 👤 рядом со своим ником. Он отображается в списке профилей и в топе донатов.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">📣</div>
+      <div class="screenshot-label">📸 Скриншот 5</div>
+      <div class="screenshot-desc">Модальное окно «Телеграм канал» — кнопки «Подписаться» и «Проверить»</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-text">Нажми кнопку <b>📣</b> в правом верхнем углу приложения.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-text">Нажми <b>«ПОДПИСАТЬСЯ →»</b> — откроется канал @PrisonEvoAssist прямо в Telegram.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-text">Вернись в приложение и нажми <b>«✓ ПРОВЕРИТЬ»</b>. Если подписка подтверждена — значок выдаётся автоматически.</span>
+      </div>
+    </div>
+
+    <div class="info-box accent">
+      <span class="info-box-icon">📰</span>
+      <span class="info-box-text">В канале публикуются все новости и обновления бота первыми. Рекомендуем подписаться, чтобы не пропустить ничего важного.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 05. ОТСЛЕЖИВАНИЕ БОССОВ И ЦВЕТА -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Отслеживание боссов и цвета</span>
+    </div>
+
+    <p class="body-text">
+      Главная функция бота — список всех 12 боссов с таймерами респавна в реальном времени. Бот автоматически считывает убийства боссов из игровых логов и рассчитывает время возрождения.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">⚔️</div>
+      <div class="screenshot-label">📸 Скриншот 6</div>
+      <div class="screenshot-desc">Список боссов — карточки с таймерами, цветовые полоски слева у каждой карточки</div>
+    </div>
+
+    <p class="body-text">
+      У каждой карточки босса есть <b>цветная полоска слева</b> — она показывает текущее состояние:
+    </p>
+
+    <div class="color-legend">
+      <div class="color-item">
+        <div class="color-dot green"></div>
+        <span class="color-label">🟢 Зелёный</span>
+        <span class="color-desc">Босс <b>готов к бою</b> — таймер истёк, можно идти убивать. Карточка подсвечена зелёным.</span>
+      </div>
+      <div class="color-item">
+        <div class="color-dot blue"></div>
+        <span class="color-label">🔵 Синий</span>
+        <span class="color-desc">Босс <b>убит и на перезарядке</b> — показывается оставшееся время до респавна.</span>
+      </div>
+      <div class="color-item">
+        <div class="color-dot grey"></div>
+        <span class="color-label">⚫ Серый</span>
+        <span class="color-desc"><b>Данных нет</b> — босса не убивали с момента запуска бота. Время неизвестно.</span>
+      </div>
+    </div>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🎯</div>
+      <div class="screenshot-label">📸 Скриншот 7</div>
+      <div class="screenshot-desc">Блок «Следующий босс» — показывает ближайшего по времени босса с таймером</div>
+    </div>
+
+    <p class="body-text">
+      Над списком боссов есть блок <b>«Следующий босс»</b> — он всегда показывает того, кто заспавнится ближайшим по времени. Удобно, чтобы не листать весь список.
+    </p>
+
+    <p class="body-text">
+      Также вверху отображается <b>статистика в трёх счётчиках</b>: сколько боссов сейчас готово, сколько на таймере и для скольких включены уведомления.
+    </p>
+
+    <div class="info-box ready">
+      <span class="info-box-icon">🔄</span>
+      <span class="info-box-text">Данные обновляются каждые <b>5 секунд</b> автоматически. Кнопка <b>«Обновить данные»</b> позволяет принудительно обновить прямо сейчас.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 06. УВЕДОМЛЕНИЯ В TELEGRAM -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Уведомления в Telegram</span>
+    </div>
+
+    <p class="body-text">
+      Бот присылает уведомления прямо в Telegram — тебе не нужно держать приложение открытым, чтобы не пропустить босса.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🔔</div>
+      <div class="screenshot-label">📸 Скриншот 8</div>
+      <div class="screenshot-desc">Пример уведомлений в чате с ботом: «Босс убит! Респавн через X мин» и «Заспавнится через 1 минуту!»</div>
+    </div>
+
+    <p class="body-text">Бот присылает два типа сообщений:</p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">💀</span>
+        <span class="step-text"><b>Босс убит</b> — как только кто-то убивает босса на сервере, бот сразу сообщает об этом и указывает, через сколько минут он возродится.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">⏱️</span>
+        <span class="step-text"><b>За 1 минуту до респавна</b> — бот заранее предупреждает, что босс вот-вот появится. Успей занять позицию!</span>
+      </div>
+    </div>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🔕</div>
+      <div class="screenshot-label">📸 Скриншот 9</div>
+      <div class="screenshot-desc">Карточка босса с переключателем уведомлений (оранжевый тогл) справа — в выключенном и включённом состоянии</div>
+    </div>
+
+    <p class="body-text">
+      У каждого босса в списке есть <b>оранжевый переключатель</b> справа от карточки. Им можно выключить уведомления по конкретному боссу — остальные продолжат приходить как обычно.
+    </p>
+
+    <div class="info-box warn">
+      <span class="info-box-icon">💡</span>
+      <span class="info-box-text">Настройки уведомлений <b>индивидуальны</b> для каждого игрока — твои настройки не влияют на других. Выключи тех боссов, которые тебе не нужны, чтобы не отвлекаться.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 07. ЗВУК ЗА 1 МИНУТУ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Звук за 1 минуту до босса</span>
+    </div>
+
+    <p class="body-text">
+      Когда приложение открыто, за 1 минуту до появления босса оно воспроизведёт <b>звуковое оповещение</b>. Можно выбрать звук на свой вкус и настроить громкость.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🔊</div>
+      <div class="screenshot-label">📸 Скриншот 10</div>
+      <div class="screenshot-desc">Панель звука — переключатель вкл/выкл, выпадающий список звуков, слайдер громкости</div>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge-pill blue">Хрустальный звон</span>
+      <span class="badge-pill blue">Арфа</span>
+      <span class="badge-pill blue">Колокол</span>
+      <span class="badge-pill blue">Эпический сигнал</span>
+      <span class="badge-pill blue">Мягкий зов</span>
+      <span class="badge-pill blue">Пульс тревоги</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">🔊</span>
+        <span class="step-text">Нажми на <b>синий переключатель</b> рядом с надписью «Звук за 1 мин до босса», чтобы включить или выключить звук.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">🎵</span>
+        <span class="step-text">В выпадающем списке выбери понравившийся звук. При выборе он сразу проиграет — можно оценить до сохранения.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">🔉</span>
+        <span class="step-text">Слайдер справа регулирует громкость. Число рядом показывает текущий уровень от 1 до 100.</span>
+      </div>
+    </div>
+
+    <div class="info-box accent">
+      <span class="info-box-icon">📱</span>
+      <span class="info-box-text">Звук срабатывает только когда приложение открыто. Если хочешь получать оповещения когда приложение закрыто — используй <b>уведомления в Telegram</b> (раздел 06).</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 08. КАЛЬКУЛЯТОР УРОВНЕЙ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">Калькулятор уровней</span>
+    </div>
+
+    <p class="body-text">
+      Кнопка <b>«Калькулятор»</b> на главном экране откроет инструмент для расчёта ресурсов между уровнями.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🧮</div>
+      <div class="screenshot-label">📸 Скриншот 11</div>
+      <div class="screenshot-desc">Страница калькулятора — ползунки текущего и целевого уровня, блок с результатами</div>
+    </div>
+
+    <p class="body-text">
+      Укажи свой <b>текущий уровень</b> и <b>целевой уровень</b> — с помощью кнопок + / − или ползунка. Калькулятор покажет, сколько уровней осталось до цели.
+    </p>
+
+    <div class="info-box warn">
+      <span class="info-box-icon">⏳</span>
+      <span class="info-box-text"><b>Скоро.</b> Детальные данные по монетам и блокам появятся в течение первой недели после вайпа — как только будут известны все требования для прокачки.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 09. ИДЕИ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <span class="section-title">Идеи для бота</span>
+    </div>
+
+    <p class="body-text">
+      Есть мысль как улучшить бота? Нажми кнопку <b>«Идеи»</b> на главном экране — там можно предложить свою идею. Каждая идея будет рассмотрена разработчиком.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">💡</div>
+      <div class="screenshot-label">📸 Скриншот 12</div>
+      <div class="screenshot-desc">Страница идей — поле ввода текста и кнопка «Отправить идею»</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-text">Нажми <b>«Идеи»</span> на главном экране.</step-text></span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-text">Напиши свою идею в поле — до <b>500 символов</b>.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-text">Нажми <b>«Отправить идею»</b>. Бот сообщит в Telegram, когда идея будет рассмотрена.</span>
+      </div>
+    </div>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">📋</div>
+      <div class="screenshot-label">📸 Скриншот 13</div>
+      <div class="screenshot-desc">Статус отправленной идеи — плашки «Принята» (зелёная) или «Отклонена» (красная)</div>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge-pill green">✓ Принята</span>
+      <span class="badge-pill grey">⏳ На рассмотрении</span>
+      <span class="badge-pill purple">✗ Отклонена</span>
+    </div>
+
+    <div class="info-box accent">
+      <span class="info-box-icon">⏰</span>
+      <span class="info-box-text">После отправки идеи действует <b>кулдаун 1 час</b> — в это время отправить новую идею не получится. Поэтому формулируй мысли чётко!</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 10. ПОДДЕРЖКА МОНЕТАМИ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <span class="section-title">Поддержка бота монетами</span>
+    </div>
+
+    <p class="body-text">
+      Хочешь поддержать развитие бота? Нажми кнопку <b>«Поддержать»</b> на главном экране. Каждый донат попадает в публичный <b>Топ донатов</b>.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">💰</div>
+      <div class="screenshot-label">📸 Скриншот 14</div>
+      <div class="screenshot-desc">Модальное окно «Поддержать бота» — инструкция по переводу монет</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-text">Зайди на режим <b>PrisonEvo</b> на Cristalix.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-text">Переведи монеты боту через команду в чате:<br><br><code>/pay PrisonEvoAssist [сумма]</code></span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-text">Бот автоматически зачислит монеты и твой ник появится в топе. Чем больше сумма — тем выше место.</span>
+      </div>
+    </div>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🏆</div>
+      <div class="screenshot-label">📸 Скриншот 15</div>
+      <div class="screenshot-desc">Страница «Топ донатов» — список игроков с никами, значками и суммой монет. Золото/серебро/бронза у топ-3</div>
+    </div>
+
+    <div class="info-box warn">
+      <span class="info-box-icon">⚠️</span>
+      <span class="info-box-text">Ник перевода должен совпадать с ником твоего профиля в боте. Иначе монеты не будут зачислены в топ.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 11. НАШЁЛ БАГ -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="s11">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <span class="section-title">Нашёл баг? Пиши сюда</span>
+    </div>
+
+    <p class="body-text">
+      Если что-то работает не так или ты обнаружил ошибку — не молчи, напиши разработчику. Это помогает боту становиться лучше.
+    </p>
+
+    <div class="screenshot">
+      <div class="screenshot-icon">🐛</div>
+      <div class="screenshot-label">📸 Скриншот 16</div>
+      <div class="screenshot-desc">Модальное окно «Нашёл баг?» — кнопка «Написать» и ник разработчика</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-text">Нажми кнопку <b>🐛</b> в правом верхнем углу приложения.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-text">Нажми <b>«📣 Написать»</b> — откроется чат с разработчиком <b>@whatafukk</b> прямо в Telegram.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-text">Опиши баг подробно: <b>что случилось</b>, при каких условиях, и если возможно — прикрепи скриншот.</span>
+      </div>
+    </div>
+
+    <div class="info-box ready">
+      <span class="info-box-icon">🙏</span>
+      <span class="info-box-text">Любой репорт о баге очень помогает. Разработчик читает все сообщения.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- FOOTER -->
+  <div class="guide-footer">
+    <div class="guide-footer-title">ТРЕКЕР БОССОВ</div>
+    <div class="guide-footer-sub">by whyousolonely · @PrisonEvoAssist · Cristalix 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
