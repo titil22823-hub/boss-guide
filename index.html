@@ -50,7 +50,6 @@ body::before {
   z-index: 1;
 }
 
-/* ── HERO ── */
 .hero {
   padding: 60px 0 40px;
   text-align: center;
@@ -90,7 +89,83 @@ body::before {
   line-height: 1.7;
 }
 
-/* ── TOC ── */
+.telegraph-publish {
+  background: linear-gradient(135deg, rgba(46,204,113,0.1), rgba(74,158,255,0.05));
+  border: 2px solid var(--ready);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.telegraph-publish::before {
+  content: '⚡';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 100px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+.telegraph-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ready);
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+.telegraph-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.publish-btn {
+  background: var(--ready);
+  border: none;
+  color: var(--bg);
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 14px 32px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 2px;
+}
+.publish-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(46,204,113,0.5);
+}
+.telegraph-result {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: 12px;
+  display: none;
+}
+.telegraph-result a {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: 'Share Tech Mono', monospace;
+  word-break: break-all;
+}
+.loader {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--bg);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 .toc {
   background: var(--surface);
   border: 1px solid var(--border2);
@@ -132,7 +207,6 @@ body::before {
   min-width: 22px;
 }
 
-/* ── SECTION ── */
 .section {
   margin-bottom: 56px;
   scroll-margin-top: 24px;
@@ -173,7 +247,6 @@ body::before {
 .body-text b { color: var(--white); }
 .body-text em { color: var(--accent); font-style: normal; }
 
-/* ── SCREENSHOT PLACEHOLDER ── */
 .screenshot {
   background: var(--surface);
   border: 2px dashed var(--border2);
@@ -201,7 +274,6 @@ body::before {
   line-height: 1.6;
 }
 
-/* ── STEPS ── */
 .steps { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
 .step {
   display: flex;
@@ -233,7 +305,6 @@ body::before {
   color: var(--ready);
 }
 
-/* ── INFO BOX ── */
 .info-box {
   border-radius: 8px;
   padding: 14px 16px;
@@ -259,7 +330,6 @@ body::before {
 .info-box-text b { color: var(--white); }
 .info-box-text em { color: var(--accent); font-style: normal; }
 
-/* ── COLOR LEGEND ── */
 .color-legend { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
 .color-item {
   display: flex;
@@ -287,7 +357,6 @@ body::before {
 }
 .color-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
-/* ── BADGE PILLS ── */
 .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .badge-pill {
   display: inline-flex;
@@ -305,14 +374,12 @@ body::before {
 .badge-pill.purple { background: rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.35); color:#a78bfa; }
 .badge-pill.grey   { background: rgba(100,116,139,0.12); border:1px solid rgba(100,116,139,0.35); color:#94a3b8; }
 
-/* ── DIVIDER ── */
 .divider {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--border2), transparent);
   margin: 48px 0;
 }
 
-/* ── FOOTER ── */
 .guide-footer {
   text-align: center;
   padding-top: 40px;
@@ -343,7 +410,6 @@ body::before {
 <body>
 <div class="wrap">
 
-  <!-- HERO -->
   <div class="hero">
     <div class="hero-badge">Официальный гайд</div>
     <div class="hero-title">ТРЕКЕР<em>.</em>БОССОВ</div>
@@ -351,7 +417,13 @@ body::before {
     <div class="hero-desc">Полное руководство по использованию бота. Здесь описаны все функции — от создания профиля до отслеживания боссов в реальном времени.</div>
   </div>
 
-  <!-- TOC -->
+  <div class="telegraph-publish">
+    <div class="telegraph-title">📰 ОПУБЛИКОВАТЬ В TELEGRAPH</div>
+    <div class="telegraph-desc">Нажмите кнопку — гайд автоматически опубликуется в Telegraph. Вы получите ссылку, которая открывается внутри Telegram как Instant View.</div>
+    <button class="publish-btn" id="publishBtn">📤 ОПУБЛИКОВАТЬ</button>
+    <div class="telegraph-result" id="telegraphResult"></div>
+  </div>
+
   <div class="toc">
     <div class="toc-title">Содержание</div>
     <ul class="toc-list">
@@ -369,10 +441,6 @@ body::before {
     </ul>
   </div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 01. СОЗДАНИЕ ПРОФИЛЯ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s1">
     <div class="section-header">
       <span class="section-num">01</span>
@@ -426,10 +494,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 02. ОБНОВЛЕНИЕ ПРОФИЛЯ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s2">
     <div class="section-header">
       <span class="section-num">02</span>
@@ -469,10 +533,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 03. СПИСОК ПРОФИЛЕЙ И S-МОНЕТЫ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s3">
     <div class="section-header">
       <span class="section-num">03</span>
@@ -505,10 +565,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 04. ЗНАЧОК ПОДПИСЧИКА ТГК -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s4">
     <div class="section-header">
       <span class="section-num">04</span>
@@ -548,10 +604,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 05. ОТСЛЕЖИВАНИЕ БОССОВ И ЦВЕТА -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s5">
     <div class="section-header">
       <span class="section-num">05</span>
@@ -612,10 +664,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 06. УВЕДОМЛЕНИЯ В TELEGRAM -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s6">
     <div class="section-header">
       <span class="section-num">06</span>
@@ -663,10 +711,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 07. ЗВУК ЗА 1 МИНУТУ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s7">
     <div class="section-header">
       <span class="section-num">07</span>
@@ -715,10 +759,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 08. КАЛЬКУЛЯТОР УРОВНЕЙ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s8">
     <div class="section-header">
       <span class="section-num">08</span>
@@ -747,10 +787,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 09. ИДЕИ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s9">
     <div class="section-header">
       <span class="section-num">09</span>
@@ -802,10 +838,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 10. ПОДДЕРЖКА МОНЕТАМИ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s10">
     <div class="section-header">
       <span class="section-num">10</span>
@@ -851,10 +883,6 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- 11. НАШЁЛ БАГ -->
-  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="s11">
     <div class="section-header">
       <span class="section-num">11</span>
@@ -894,13 +922,161 @@ body::before {
 
   <div class="divider"></div>
 
-
-  <!-- FOOTER -->
   <div class="guide-footer">
     <div class="guide-footer-title">ТРЕКЕР БОССОВ</div>
     <div class="guide-footer-sub">by whyousolonely · @PrisonEvoAssist · Cristalix 2026</div>
   </div>
 
 </div>
+
+<script>
+const publishBtn = document.getElementById('publishBtn');
+const resultDiv = document.getElementById('telegraphResult');
+
+async function htmlToTelegraphNodes(element) {
+  const nodes = [];
+  
+  for (const child of element.children) {
+    if (child.classList && child.classList.contains('section')) {
+      const sectionNodes = [];
+      const header = child.querySelector('.section-header');
+      if (header) {
+        const titleSpan = header.querySelector('.section-title');
+        if (titleSpan) {
+          sectionNodes.push({
+            tag: 'h3',
+            children: [{ tag: 'strong', children: [{ text: titleSpan.innerText }] }]
+          });
+        }
+      }
+      
+      const bodyTexts = child.querySelectorAll('.body-text');
+      for (const text of bodyTexts) {
+        sectionNodes.push({
+          tag: 'p',
+          children: [{ text: text.innerText }]
+        });
+      }
+      
+      const screenshots = child.querySelectorAll('.screenshot');
+      for (const ss of screenshots) {
+        const desc = ss.querySelector('.screenshot-desc');
+        sectionNodes.push({
+          tag: 'figure',
+          children: [
+            { tag: 'img', attrs: { src: 'https://via.placeholder.com/800x400/1a1c23/4a9eff?text=СКРИНШОТ' } },
+            { tag: 'figcaption', children: [{ text: desc ? desc.innerText : 'Скриншот' }] }
+          ]
+        });
+      }
+      
+      const steps = child.querySelectorAll('.step');
+      for (const step of steps) {
+        const stepText = step.querySelector('.step-text');
+        if (stepText) {
+          sectionNodes.push({
+            tag: 'p',
+            children: [{ text: '▸ ' + stepText.innerText }]
+          });
+        }
+      }
+      
+      const infoBoxes = child.querySelectorAll('.info-box');
+      for (const info of infoBoxes) {
+        const infoText = info.querySelector('.info-box-text');
+        if (infoText) {
+          sectionNodes.push({
+            tag: 'blockquote',
+            children: [{ text: infoText.innerText }]
+          });
+        }
+      }
+      
+      const colorItems = child.querySelectorAll('.color-item');
+      if (colorItems.length > 0) {
+        sectionNodes.push({ tag: 'p', children: [{ text: 'Цветовая индикация:' }] });
+        for (const item of colorItems) {
+          const label = item.querySelector('.color-label');
+          const desc = item.querySelector('.color-desc');
+          if (label && desc) {
+            sectionNodes.push({
+              tag: 'p',
+              children: [{ text: label.innerText + ' — ' + desc.innerText }]
+            });
+          }
+        }
+      }
+      
+      nodes.push(...sectionNodes);
+    }
+  }
+  
+  return nodes;
+}
+
+async function publishToTelegraph() {
+  publishBtn.disabled = true;
+  publishBtn.innerHTML = '<span class="loader"></span> ПУБЛИКАЦИЯ...';
+  
+  try {
+    const account = await fetch('https://api.telegra.ph/createAccount', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        short_name: 'BossRushGuide',
+        author_name: 'PrisonEvo Assist',
+        author_url: 'https://t.me/PrisonEvoAssist'
+      })
+    }).then(r => r.json());
+    
+    if (!account.ok) throw new Error('Не удалось создать аккаунт');
+    
+    const contentNodes = await htmlToTelegraphNodes(document.querySelector('.wrap'));
+    
+    const heroTitle = document.querySelector('.hero-title');
+    const heroDesc = document.querySelector('.hero-desc');
+    const fullContent = [
+      { tag: 'p', children: [{ text: heroDesc ? heroDesc.innerText : '' }] },
+      { tag: 'hr' },
+      ...contentNodes
+    ];
+    
+    const page = await fetch('https://api.telegra.ph/createPage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_token: account.result.access_token,
+        title: heroTitle ? heroTitle.innerText : 'Гайд по Трекеру Боссов',
+        content: JSON.stringify(fullContent),
+        author_name: 'PrisonEvo Assist',
+        author_url: 'https://t.me/PrisonEvoAssist',
+        return_content: false
+      })
+    }).then(r => r.json());
+    
+    if (!page.ok) throw new Error('Не удалось создать страницу');
+    
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+      <div style="font-size: 14px; margin-bottom: 12px;">✅ Гайд опубликован в Telegraph!</div>
+      <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">Ваша ссылка (открывается внутри Telegram как Instant View):</div>
+      <a href="${page.result.url}" target="_blank">${page.result.url}</a>
+      <div style="font-size: 11px; color: var(--dim); margin-top: 12px;">📱 Нажмите на ссылку — она откроется как Telegraph</div>
+    `;
+    publishBtn.innerHTML = '✅ ОПУБЛИКОВАНО';
+  } catch (error) {
+    console.error(error);
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+      <div style="font-size: 14px; color: var(--danger); margin-bottom: 8px;">❌ Ошибка публикации</div>
+      <div style="font-size: 12px; color: var(--muted);">Попробуйте позже или опубликуйте вручную на telegra.ph</div>
+    `;
+    publishBtn.innerHTML = '📤 ПОВТОРИТЬ';
+    publishBtn.disabled = false;
+  }
+}
+
+publishBtn.addEventListener('click', publishToTelegraph);
+</script>
 </body>
 </html>
